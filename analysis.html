@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111916">
+    <link rel="icon" href="data:,">
+    <title>Fieldhouse — Match analysis</title>
+    <link rel="stylesheet" href="analysis.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="analysis.html" aria-label="Fieldhouse match analysis">
+        <span class="brand-mark">F</span>
+        <span>FIELDHOUSE<span class="brand-sub">MATCH INTELLIGENCE</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="analysis.html">Match analysis</a>
+        <a href="#data-limits">Data & coverage</a>
+      </nav>
+      <span class="private-badge"><span></span> PRIVATE · LOCAL ONLY</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span class="live-dot"></span> FOOTBALL · GLOBAL FIXTURE BOARD</div>
+        <h1>Know the<br><em>lineup.</em></h1>
+        <p>Scan the week across available competitions. Compare provider forecasts, squad updates, confirmed XIs and player ratings.</p>
+        <div class="data-source">DATA SOURCE <strong>API-FOOTBALL</strong><span>Free plan · coverage varies by competition</span></div>
+      </section>
+
+      <section class="dashboard">
+        <div class="toolbar">
+          <div>
+            <div class="eyebrow muted">FIXTURE WINDOW <span class="heading-line"></span></div>
+            <h2>All available competitions</h2>
+          </div>
+          <form id="week-form" class="week-form">
+            <label for="week-start">Starting date</label>
+            <input id="week-start" type="date" required>
+            <button type="submit" class="load-button">Load week</button>
+          </form>
+        </div>
+
+        <div class="coverage-notice" id="coverage-notice">
+          The free API plan does not guarantee every competition or data type. This board shows the competitions returned for this week. Detailed analysis makes additional API requests per match, so the daily free quota can run out quickly.
+        </div>
+
+        <div class="filter-row">
+          <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search teams or competitions" aria-label="Search teams or competitions"></label>
+          <label class="day-filter">Competition
+            <select id="league-filter"><option value="all">All competitions</option></select>
+          </label>
+          <label class="day-filter">Day
+            <select id="day-filter"><option value="all">All seven days</option></select>
+          </label>
+          <div class="fixture-count" id="fixture-count">Not loaded</div>
+        </div>
+
+        <div id="status" class="status-card" role="status" aria-live="polite">
+          <strong>Connect your free data key</strong>
+          <p>Set <code>API_FOOTBALL_KEY</code> on this computer, then restart the app. Your key stays on the local server and is never sent to the browser.</p>
+          <a href="https://www.api-football.com/" target="_blank" rel="noreferrer">Get a free API-Football key ↗</a>
+        </div>
+        <div id="fixture-list" class="fixture-list"></div>
+        <section class="data-limits" id="data-limits">
+          <div class="eyebrow muted">IMPORTANT <span class="heading-line"></span></div>
+          <h2>Know what the data can and can't tell you</h2>
+          <div class="limit-grid">
+            <article><h3>Competition coverage</h3><p>The API returns fixtures for leagues it supports in its current plan. This app does not claim that every world league is covered; the competition list is generated from the actual weekly response.</p></article>
+            <article><h3>Squad updates</h3><p>Injuries, suspensions, ratings and confirmed starting XIs depend on provider reporting. An empty result means unavailable data, not a fully fit squad or a confirmed lineup.</p></article>
+            <article><h3>Free request quota</h3><p>Fixture pages are cached briefly. Each match analysis requests forecasts, reported absences, lineups and player ratings; inspect selected matches rather than requesting every fixture at once.</p></article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="analysis.html"><span class="brand-mark">F</span><span>FIELDHOUSE</span></a>
+      <span>Informational estimates only · Not medical, team, or betting advice</span>
+      <span>PRIVATE LOCAL APP</span>
+    </footer>
+    <script src="analysis.js"></script>
+  </body>
+</html>
